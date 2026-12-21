@@ -8,7 +8,8 @@ const server = http.createServer((req, res) => {
 
         res.end(JSON.stringify({
             status: 'OK',
-            message: 'Service is operational'
+            message: 'Service is operational',
+            timestamp: new Date().toISOString()
         }));
     } else {
         res.writeHead(404, {
