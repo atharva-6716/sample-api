@@ -1,21 +1,17 @@
 const http = require('http');
 
 const server = http.createServer((req, res) => {
-
     if (req.url === '/health' && req.method === 'GET') {
-
         res.writeHead(200, {
             'Content-Type': 'application/json'
         });
 
         res.end(JSON.stringify({
-    status: 'OK',
-    message: 'API is healthy and running',
-    timestamp: new Date().toISOString()
-}));
-
+            status: 'OK',
+            message: 'Service is operational',
+            timestamp: new Date().toISOString()
+        }));
     } else {
-
         res.writeHead(404, {
             'Content-Type': 'application/json'
         });
@@ -23,9 +19,7 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify({
             error: 'Route not found'
         }));
-
     }
-
 });
 
 server.listen(3000, () => {
