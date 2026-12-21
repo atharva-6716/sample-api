@@ -9,9 +9,10 @@ const server = http.createServer((req, res) => {
         });
 
         res.end(JSON.stringify({
-            status: 'OK',
-            message: 'API is running'
-        }));
+    status: 'OK',
+    message: 'API is healthy and running',
+    timestamp: new Date().toISOString()
+}));
 
     } else {
 
